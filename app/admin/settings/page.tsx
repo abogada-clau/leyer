@@ -7,7 +7,7 @@ export default async function Settings() {
     <>
       <Heading
         title="Configuración"
-        description="Edita la información pública del estudio y el ID de Google Tag Manager."
+        description="Edita la información pública del estudio y las etiquetas de Google del sitio."
       />
       <div className="space-y-6">
         <SiteSettings site={site} />

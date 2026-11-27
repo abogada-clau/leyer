@@ -1,10 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import Script from "next/script";
+import { GoogleTags } from "./google-tags";
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import logo from "@/public/images/albar-logo-hd.webp";
 import { publicLocales, type navigation } from "@/lib/public/data";
-import { googleTagManagerId } from "@/lib/public/google-tag-manager";
 import {
   publicHref,
   contentLink,
@@ -63,24 +62,10 @@ export async function PublicFrame({
     ? tree(nav.items.filter((i) => i.menu_id === footer.id))
     : [];
   const name = siteName(c.site);
-  const googleId = googleTagManagerId(c.site.settings.google_tag_manager_id);
   const address = typeof c.site.settings.address === "string" ? c.site.settings.address.trim() : "";
   return (
     <div className={`public-site${whatsapp || contactHref ? " has-contact-dock" : ""}`}>
-      {googleId && (
-        <Script id={`google-tag-manager-${googleId}`} strategy="afterInteractive">
-          {`{
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = function gtag() { window.dataLayer.push(arguments); };
-            window.gtag('js', new Date());
-            window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-            const googleTagScript = document.createElement('script');
-            googleTagScript.async = true;
-            googleTagScript.src = ${JSON.stringify(`https://www.googletagmanager.com/gtm.js?id=${googleId}`)};
-            document.head.appendChild(googleTagScript);
-          }`}
-        </Script>
-      )}
+      <GoogleTags value={c.site.settings.google_tag_manager_id} />
       <a className="public-skip" href="#contenido-principal">
         Saltar al contenido
       </a>

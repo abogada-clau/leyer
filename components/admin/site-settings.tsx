@@ -89,9 +89,10 @@ export function SiteSettings({ site }: { site: Site }) {
           },
           {
             key: "google_tag_manager_id",
-            label: "ID de Google Tag Manager",
-            help: "Para la etiqueta de Google Ads, ingresa el ID del contenedor (GTM-WXB9LZVP). Déjalo vacío para desactivar la carga.",
-            maxLength: 28,
+            label: "Etiquetas de Google",
+            type: "textarea",
+            maxLength: null,
+            help: "Pega el código completo de Google Ads o Google Tag Manager, o escribe un ID por línea. Puedes usar ambos. Deja el campo vacío para desactivar la carga.",
           },
         ]}
         pending={pending}

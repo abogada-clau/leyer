@@ -35,9 +35,11 @@ Si el enlace vence antes de aceptarlo, se puede generar otro para el mismo corre
 El servidor usa `SUPABASE_SERVICE_ROLE_KEY` para emitir el enlace y `APP_URL`
 para construir la dirección que se va a compartir.
 
-En **Configuración**, el campo **ID de Google Tag Manager** admite IDs como
-`GTM-WXB9LZVP`. Al vaciar el campo se desactiva la carga de Google Tag Manager en
-el sitio público.
+En **Configuración → Etiquetas de Google**, pega el bloque completo de instalación
+de Google Ads o Google Tag Manager, o escribe un ID por línea. Puedes combinar un
+contenedor como `GTM-WXB9LZVP` y una etiqueta como `AW-11492842947`. El panel
+conserva el texto ingresado. El sitio público carga las etiquetas de Google que
+reconoce y omite los IDs repetidos. Vacía el campo para desactivar la carga.
 
 ## Edición y publicación
 

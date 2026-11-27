@@ -19,7 +19,7 @@ export type Field = {
   label: string;
   type?: "textarea" | "select" | "checkbox" | "number" | "email";
   required?: boolean;
-  maxLength?: number;
+  maxLength?: number | null;
   help?: string;
   options?: { value: string; label: string }[];
   defaultValue?: Json;
@@ -326,7 +326,7 @@ export function RecordForm({
               ) : f.type === "textarea" ? (
                 <Textarea
                   id={id}
-                  maxLength={f.maxLength || 10000}
+                  maxLength={f.maxLength === undefined ? 10000 : f.maxLength ?? undefined}
                   required={f.required}
                   value={String(data[f.key] ?? "")}
                   onChange={(e) =>
